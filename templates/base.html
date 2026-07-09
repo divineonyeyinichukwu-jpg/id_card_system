@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SDU ID Card Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="brand-mark">SDU</span>
+                <span class="brand-text">Student ID Card Portal</span>
+            </a>
+            <nav class="nav-links">
+                {% if session.get('user_id') %}
+                    {% if session.get('role_type') == 'admin' %}
+                        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                    {% else %}
+                        <a href="{{ url_for('student_dashboard') }}">My Application</a>
+                    {% endif %}
+                    <span class="nav-user">{{ session.get('email') }}</span>
+                    <a href="{{ url_for('logout') }}" class="btn-outline-small">Log out</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Log in</a>
+                    <a href="{{ url_for('register') }}" class="btn-solid-small">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Southern Delta University, Ozoro, Delta State &middot; Online Student ID Card Processing System</p>
+    </footer>
+</body>
+</html>

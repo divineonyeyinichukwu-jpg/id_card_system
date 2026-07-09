@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — SDU ID Card Portal{% endblock %}
+{% block content %}
+<section class="admin-shell">
+    <div class="metric-row">
+        <div class="metric-card">
+            <span class="metric-number">{{ counts['pending'] or 0 }}</span>
+            <span class="metric-label">Pending</span>
+        </div>
+        <div class="metric-card metric-approved">
+            <span class="metric-number">{{ counts['approved'] or 0 }}</span>
+            <span class="metric-label">In Print Queue</span>
+        </div>
+        <div class="metric-card metric-rejected">
+            <span class="metric-number">{{ counts['rejected'] or 0 }}</span>
+            <span class="metric-label">Rejected</span>
+        </div>
+        <a href="{{ url_for('print_batch') }}" class="btn-solid metric-cta">Compile Print Batch (PDF)</a>
+    </div>
+
+    <div class="filter-bar">
+        <a href="{{ url_for('admin_dashboard', status='all') }}" class="{{ 'active' if status_filter=='all' }}">All</a>
+        <a href="{{ url_for('admin_dashboard', status='pending') }}" class="{{ 'active' if status_filter=='pending' }}">Pending</a>
+        <a href="{{ url_for('admin_dashboard', status='approved') }}" class="{{ 'active' if status_filter=='approved' }}">Approved</a>
+        <a href="{{ url_for('admin_dashboard', status='rejected') }}" class="{{ 'active' if status_filter=='rejected' }}">Rejected</a>
+    </div>
+
+    <table class="tracking-table">
+        <thead>
+            <tr>
+                <th>Photo</th><th>Name</th><th>Matric No</th><th>Department</th>
+                <th>Status</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>
+                    {% if app['photo_path'] %}
+                        <img class="thumb" src="{{ url_for('static', filename=app['photo_path']) }}" alt="">
+                    {% endif %}
+                </td>
+                <td>{{ app['full_name'] }}</td>
+                <td>{{ app['matric_no'] }}</td>
+                <td>{{ app['department'] }}</td>
+                <td><span class="badge badge-{{ app['application_status'] }}">{{ app['application_status'] | capitalize }}</span></td>
+                <td class="actions">
+                    {% if app['application_status'] == 'pending' %}
+                        <form method="POST" action="{{ url_for('approve_application', application_id=app['application_id']) }}" class="inline-form">
+                            <button type="submit" class="btn-approve">Approve</button>
+                        </form>
+                        <button type="button" class="btn-reject" onclick="document.getElementById('reject-{{ app['application_id'] }}').showModal()">Reject</button>
+                        <dialog id="reject-{{ app['application_id'] }}">
+                            <form method="POST" action="{{ url_for('reject_application', application_id=app['application_id']) }}">
+                                <label>Reason for rejection
+                                    <textarea name="rejection_reason" required></textarea>
+                                </label>
+                                <div class="dialog-actions">
+                                    <button type="button" onclick="this.closest('dialog').close()">Cancel</button>
+                                    <button type="submit" class="btn-reject">Confirm Reject</button>
+                                </div>
+                            </form>
+                        </dialog>
+                    {% else %}
+                        <span class="muted">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6" class="empty-row">No applications found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

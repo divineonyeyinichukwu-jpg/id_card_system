@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.db
+static/uploads/passports/*
+static/uploads/batches/*
+!static/uploads/passports/.gitkeep
+!static/uploads/batches/.gitkeep
+.env
+venv/

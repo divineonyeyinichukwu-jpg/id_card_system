@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Welcome — SDU ID Card Portal{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <p class="eyebrow">Faculty of Computing &middot; Department of Software Engineering</p>
+        <h1>Your student ID, without the queue.</h1>
+        <p class="lead">
+            Register once, upload your passport photograph, and track your
+            application from home. SDU's registry reviews and approves
+            applications online — no more waiting in line at the ICT Center.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn-solid">Start your application</a>
+            <a href="{{ url_for('login') }}" class="btn-outline">I already have an account</a>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="status-card">
+            <span class="dot dot-pending"></span> Pending Verification
+        </div>
+        <div class="status-card">
+            <span class="dot dot-approved"></span> Approved / In Print Queue
+        </div>
+        <div class="status-card">
+            <span class="dot dot-rejected"></span> Rejected / Action Required
+        </div>
+    </div>
+</section>
+{% endblock %}

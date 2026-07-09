@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Log in — SDU ID Card Portal{% endblock %}
+{% block content %}
+<section class="form-shell narrow">
+    <h1>Log in</h1>
+    <form method="POST" class="stacked-form">
+        <label>Email
+            <input type="email" name="email" required autofocus>
+        </label>
+        <label>Password
+            <input type="password" name="password" required>
+        </label>
+        <button type="submit" class="btn-solid full-width">Log in</button>
+    </form>
+    <p class="muted centered">No account yet? <a href="{{ url_for('register') }}">Register here</a></p>
+</section>
+{% endblock %}

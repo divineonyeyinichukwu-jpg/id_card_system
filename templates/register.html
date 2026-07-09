@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Register — SDU ID Card Portal{% endblock %}
+{% block content %}
+<section class="form-shell">
+    <h1>Create your student account</h1>
+    <p class="muted">Use your school email and official matriculation number.</p>
+
+    <form method="POST" class="stacked-form">
+        <label>Full name (Surname first)
+            <input type="text" name="full_name" placeholder="Okoro Divine" required>
+        </label>
+
+        <label>Matriculation number
+            <input type="text" name="matric_no" placeholder="SDU/2022/CSC/001" required
+                   pattern="SDU/\d{4}/[A-Z]{3}/\d{3}">
+            <small class="hint">Format: SDU/YYYY/DEPT/XXX</small>
+        </label>
+
+        <div class="form-row">
+            <label>Department
+                <input type="text" name="department" placeholder="Software Engineering" required>
+            </label>
+            <label>Faculty
+                <input type="text" name="faculty" placeholder="Computing" required>
+            </label>
+        </div>
+
+        <div class="form-row">
+            <label>Blood group
+                <select name="blood_group" required>
+                    <option value="">Select</option>
+                    <option>O+</option><option>O-</option>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option>
+                </select>
+            </label>
+            <label>School email
+                <input type="email" name="email" placeholder="you@sdu.edu.ng" required>
+            </label>
+        </div>
+
+        <label>Password
+            <input type="password" name="password" minlength="8" required>
+            <small class="hint">At least 8 characters.</small>
+        </label>
+
+        <button type="submit" class="btn-solid full-width">Create account</button>
+    </form>
+
+    <p class="muted centered">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}My Application — SDU ID Card Portal{% endblock %}
+{% block content %}
+<section class="dashboard-grid">
+    <div class="panel profile-panel">
+        <h2>Profile</h2>
+        <dl class="profile-list">
+            <dt>Name</dt><dd>{{ profile['full_name'] }}</dd>
+            <dt>Matric No</dt><dd>{{ profile['matric_no'] }}</dd>
+            <dt>Department</dt><dd>{{ profile['department'] }}</dd>
+            <dt>Faculty</dt><dd>{{ profile['faculty'] }}</dd>
+            <dt>Blood Group</dt><dd>{{ profile['blood_group'] }}</dd>
+        </dl>
+
+        <div class="status-tracker">
+            <h3>Application Status</h3>
+            {% if application %}
+                <span class="badge badge-{{ application['application_status'] }}">
+                    {{ application['application_status'] | capitalize }}
+                </span>
+                {% if application['application_status'] == 'rejected' and application['rejection_reason'] %}
+                    <p class="rejection-note">Reason: {{ application['rejection_reason'] }}</p>
+                {% endif %}
+            {% else %}
+                <span class="badge badge-unregistered">Not yet submitted</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="panel upload-panel">
+        <h2>Passport &amp; Payment</h2>
+        {% if application and application['application_status'] in ['pending', 'approved'] %}
+            <p class="muted">
+                Your application is {{ application['application_status'] }} and locked for editing.
+                {% if application['application_status'] == 'approved' %}
+                    Your card has been queued for printing.
+                {% endif %}
+            </p>
+            {% if application['photo_path'] %}
+                <img class="photo-preview" src="{{ url_for('static', filename=application['photo_path']) }}" alt="Passport photo">
+            {% endif %}
+        {% else %}
+            <form method="POST" enctype="multipart/form-data" class="stacked-form">
+                <label>Payment token
+                    <input type="text" name="payment_token" placeholder="e.g. PMT-2026-XXXXX" required>
+                </label>
+                <label>Passport photograph (JPG/PNG, max 2MB)
+                    <input type="file" name="passport_photo" accept=".jpg,.jpeg,.png" required>
+                </label>
+                <button type="submit" class="btn-solid full-width">Submit application</button>
+            </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
