@@ -212,10 +212,7 @@ def student_dashboard():
         payment_token = request.form.get("payment_token", "").strip()
         photo = request.files.get("passport_photo")
 
-        if not payment_token:
-            flash("Payment token is required.", "danger")
-            conn.close()
-            return redirect(url_for("student_dashboard"))
+        
 
         if not photo or photo.filename == "":
             flash("A passport photograph is required.", "danger")
@@ -248,10 +245,10 @@ def student_dashboard():
         if application:
             conn.execute(
                 """UPDATE id_card_applications
-                   SET photo_path = ?, payment_token = ?, application_status = 'pending',
+                   SET photo_path = ?, application_status = 'pending',
                        rejection_reason = NULL, updated_at = CURRENT_TIMESTAMP
                    WHERE matric_no = ?""",
-                (relative_path, payment_token, profile["matric_no"]),
+                (relative_path, profile["matric_no"]),
             )
         else:
             conn.execute(

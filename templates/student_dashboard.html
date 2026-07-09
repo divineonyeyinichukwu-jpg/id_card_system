@@ -28,7 +28,7 @@
     </div>
 
     <div class="panel upload-panel">
-        <h2>Passport &amp; Payment</h2>
+        <h2>Passport Photograph</h2>
         {% if application and application['application_status'] in ['pending', 'approved'] %}
             <p class="muted">
                 Your application is {{ application['application_status'] }} and locked for editing.
@@ -41,9 +41,7 @@
             {% endif %}
         {% else %}
             <form method="POST" enctype="multipart/form-data" class="stacked-form">
-                <label>Payment token
-                    <input type="text" name="payment_token" placeholder="e.g. PMT-2026-XXXXX" required>
-                </label>
+                
                 <label>Passport photograph (JPG/PNG, max 2MB)
                     <input type="file" name="passport_photo" accept=".jpg,.jpeg,.png" required>
                 </label>

@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS id_card_applications (
     application_id      INTEGER PRIMARY KEY AUTOINCREMENT,
     matric_no            VARCHAR(30) NOT NULL UNIQUE,
     photo_path            VARCHAR(255) NOT NULL,
-    payment_token         VARCHAR(100),
+    
     application_status    VARCHAR(10) NOT NULL DEFAULT 'pending'
                             CHECK (application_status IN ('pending','approved','rejected')),
     rejection_reason       TEXT,
