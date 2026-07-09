@@ -376,7 +376,6 @@ def print_batch():
 
     return send_file(output_path, as_attachment=True, download_name=os.path.basename(output_path))
 
-
+init_db()
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True, host="0.0.0.0", port=5000)
