@@ -41,7 +41,7 @@ BATCH_FOLDER = os.path.join(BASE_DIR, "static", "uploads", "batches")
 ALLOWED_EXTENSIONS = {"jpg", "jpeg", "png"}
 MAX_FILE_SIZE = 2 * 1024 * 1024  # 2MB, per Section 3.10.2 input constraint
 
-MATRIC_REGEX = re.compile(r"^SDU/\d{4}/[A-Z]{3}/\d{3}$")
+MATRIC_REGEX = re.compile(r"^[A-Z]{2,4}/\d{2}/\d{6}$")
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SDU_SECRET_KEY", "dev-key-change-in-production")
@@ -114,7 +114,7 @@ def register():
 
         # --- Validation Logic (mirrors Section 3.10.5 pseudocode) ---
         if not MATRIC_REGEX.match(matric_no):
-            flash("Invalid matriculation number format. Expected SDU/YYYY/DEPT/XXX.", "danger")
+            flash("Invalid matriculation number format. Expected FOC/SESSION/XXXXXX.", "danger")
             return redirect(url_for("register"))
 
         if len(password) < 8:
