@@ -209,7 +209,7 @@ def student_dashboard():
             conn.close()
             return redirect(url_for("student_dashboard"))
 
-        payment_token = request.form.get("payment_token", "").strip()
+        
         photo = request.files.get("passport_photo")
 
         
@@ -251,12 +251,13 @@ def student_dashboard():
                 (relative_path, profile["matric_no"]),
             )
         else:
+            
             conn.execute(
                 """INSERT INTO id_card_applications
-                   (matric_no, photo_path, payment_token, application_status)
-                   VALUES (?, ?, ?, 'pending')""",
-                (profile["matric_no"], relative_path, payment_token),
-            )
+                (matric_no, photo_path, application_status)
+                VALUES (?, ?, 'pending')""",
+        (profile["matric_no"], relative_path),
+    )
         conn.commit()
         flash("Application submitted. Awaiting administrative review.", "success")
         conn.close()
